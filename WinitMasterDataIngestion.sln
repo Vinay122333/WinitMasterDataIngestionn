@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36511.14 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WinitMasterDataIngestion", "WinitMasterDataIngestion\WinitMasterDataIngestion.csproj", "{43684161-A200-4C7F-8C6B-F02A2C2AF55E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{43684161-A200-4C7F-8C6B-F02A2C2AF55E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{43684161-A200-4C7F-8C6B-F02A2C2AF55E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{43684161-A200-4C7F-8C6B-F02A2C2AF55E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{43684161-A200-4C7F-8C6B-F02A2C2AF55E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E6B404C9-BFF0-4683-971C-FB37081F3504}
+	EndGlobalSection
+EndGlobal

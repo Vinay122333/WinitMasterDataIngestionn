@@ -1,0 +1,6 @@
+@WinitMasterDataIngestion_HostAddress = http://localhost:5291
+
+GET {{WinitMasterDataIngestion_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

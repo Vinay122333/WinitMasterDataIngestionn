@@ -1,0 +1,59 @@
+﻿<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Ingestion Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body {
+            font-family: system-ui,Segoe UI,Roboto,Arial;
+            margin: 24px
+        }
+
+        .cards {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .card {
+            padding: 16px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            min-width: 240px
+        }
+    </style>
+</head>
+<body>
+    <h1>Ingestion Dashboard</h1>
+    <div class="cards">
+        <div class="card" id="total"></div>
+        <div class="card" id="ingestion"></div>
+        <div class="card" id="processing"></div>
+        <div class="card" id="domains"></div>
+    </div>
+
+    <h2>Recent Logs (Customer)</h2>
+    <pre id="cust"></pre>
+
+    <h2>Recent Logs (Item)</h2>
+    <pre id="item"></pre>
+
+    <script>
+    async function load() {
+      const sum = await fetch('/api/v1/dashboard/summary').then(r=>r.json());
+      total.textContent = `Total Requests: ${sum.totalRequests}`;
+      ingestion.textContent = `HTTP 202: ${sum.ingestionStatus.http202}\nHTTP 400: ${sum.ingestionStatus.http400}`;
+      processing.textContent = `PENDING: ${sum.processingStatus.pending}\nPROCESSED: ${sum.processingStatus.processed}\nERROR: ${sum.processingStatus.error}`;
+      domains.textContent = `Customer: ${sum.domainBreakdown.customer}\nItem: ${sum.domainBreakdown.item}`;
+
+      const c = await fetch('/api/v1/dashboard/logs?domain=Customer&take=10').then(r=>r.json());
+      cust.textContent = JSON.stringify(c, null, 2);
+      const i = await fetch('/api/v1/dashboard/logs?domain=Item&take=10').then(r=>r.json());
+      item.textContent = JSON.stringify(i, null, 2);
+    }
+    load();
+    setInterval(load, 5000);
+    </script>
+</body>
+</html>
